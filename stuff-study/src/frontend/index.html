@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Stuff Study — Home</title>
+  <meta name="description" content="NEET/JEE PVQs, summaries, flashcards, quizzes with AI" />
+
+  <!-- main stylesheet -->
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js" defer></script>
+</head>
+<body>
+  <div id="app" class="app-grid">
+    <!-- ========= SIDEBAR ========= -->
+     <button class="hamburger" onclick="document.querySelector('.sidebar').classList.toggle('open')">
+  ☰
+</button>
+
+    <aside class="sidebar" role="navigation" aria-label="Main Navigation">
+      <div class="brand" aria-hidden="false">
+        <a href="index.html" class="logo-link" aria-label="Stuff Study home">
+          <svg class="logo-img" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="logoTitle logoDesc">
+            <title id="logoTitle">Stuff Study</title>
+            <desc id="logoDesc">Logo with gradient rounded square and SS initials</desc>
+            <defs>
+              <linearGradient id="g1" x1="0" x2="1" y1="0" y2="1">
+                <stop offset="0%" stop-color="#ff6ec7"/>
+                <stop offset="100%" stop-color="#6a5acd"/>
+              </linearGradient>
+              <filter id="s" x="-20%" y="-20%" width="140%" height="140%">
+                <feDropShadow dx="0" dy="8" stdDeviation="18" flood-color="#6a5acd" flood-opacity="0.12"/>
+              </filter>
+            </defs>
+            <rect x="5" y="5" width="90" height="90" rx="18" fill="url(#g1)" filter="url(#s)"/>
+            <text x="50%" y="56%" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="38" fill="white" font-weight="800">SS</text>
+          </svg>
+        </a>
+        <div class="brand-inner">
+          <h2 class="brand-title">Stuff Study</h2>
+          <div class="brand-sub muted">AI study companion</div>
+        </div>
+      </div>
+
+      <nav class="site-nav" aria-label="Primary">
+        <ul>
+          <li><a class="nav-btn" href="upload.html">📤 <span class="nav-label">Upload</span></a></li>
+          <li><a class="nav-btn" href="pvqs.html">🧠 <span class="nav-label">Competitive PyQs</span></a></li>
+          <li><a class="nav-btn" href="score.html">📊 <span class="nav-label">Score Analysis</span></a></li>
+          <li><a class="nav-btn" href="chat.html">💬 <span class="nav-label">Chat Q&A</span></a></li>
+          <li><a class="nav-btn" href="jobs.html">💼 <span class="nav-label">Jobs</span></a></li>
+        </ul>
+      </nav>
+
+      <!-- controls -->
+      <div class="sidebar-controls" role="toolbar">
+        <button id="sidebar-toggle" class="sidebar-toggle">☰</button>
+        <div class="controls-right">
+          <button id="theme-toggle" class="theme-toggle">🌙</button>
+          <button id="query-toggle" class="small ghost">❓</button>
+          <button id="settings-toggle" class="small ghost">⚙️</button>
+        </div>
+      </div>
+
+      <!-- query + settings -->
+      <div class="sidebar-extra">
+        <div id="sidebar-query" class="sidebar-panel hidden">
+          <h4>Contact</h4>
+          <p>Email: <a href="mailto:your-email@example.com">gautamjay101@gmail.com</a></p>
+          <p>WhatsApp: <a href="tel:+91-XXXXXXXXXX">+91-8962860543</a></p>
+        </div>
+
+        <div id="sidebar-settings" class="sidebar-panel hidden">
+          <h4>Settings</h4>
+          <div class="form-row small">
+            <label>Theme</label>
+            <button id="theme-toggle-side" class="btn ghost small">Toggle</button>
+          </div>
+          <div class="form-row small">
+            <label>Logo</label>
+            <div class="muted small">Replace <code>assets/logo.svg</code></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sidebar-footer muted">© Stuff Study</div>
+    </aside>
+
+    <!-- ========= MAIN ========= -->
+    <main class="main">
+      <header class="topbar">
+        <div class="topbar-left">
+          <h1 class="app-title">Stuff Study</h1>
+        </div>
+        <div class="topbar-right">
+          <div class="mini-stats">
+            <div class="stat">PVQs <span class="stat-num">∞</span></div>
+          </div>
+        </div>
+      </header>
+
+      <div class="content">
+
+        <!-- ===== HOME HERO inside big card ===== -->
+        <section id="home-section" class="page hero" aria-labelledby="home-title">
+          <div class="card hero-big-card">
+            <div class="hero-card">
+              <div class="hero-left">
+                <h2 id="home-title" class="hero-title">̲WELCOME TO STUFF-STUDY</h2>
+                <p class="hero-desc">This portable study tool is streamlined and includes NEET/JEE questions, AI summaries, Q&A, and practice.</p>
+                
+
+                <div class="hero-ctas">
+                  <a class="btn primary cta" href="upload.html">Upload Document</a>
+                  <a class="btn ghost cta" href="pvqs.html">Explore PVQs</a>
+                </div>
+
+                <div class="feature-cards">
+                  <a class="feature-card" href="courses.html">
+                    <h4>Courses</h4>
+                    <p>Browse curated courses and topic collections.</p>
+                  </a>
+                  <a class="feature-card" href="services.html">
+                    <h4>Services</h4>
+                    <p>Summaries, flashcards, and auto-PVQ generation.</p>
+                  </a>
+                  <a class="feature-card" href="about.html">
+                    <h4>About</h4>
+                    <p>Why Stuff Study exists and how to get better results.</p>
+                  </a>
+                  <a class="feature-card" href="contact.html">
+                    <h4>Contact</h4>
+                    <p>Support, partnerships and feedback.</p>
+                  </a>
+                </div>
+                
+                
+
+                <div class="stats-band">
+                  <div class="stat-item"><strong>24k+</strong><div class="muted">Students</div></div>
+                  <div class="stat-item"><strong>18k+</strong><div class="muted">Questions</div></div>
+                  <div class="stat-item"><strong>3.2k</strong><div class="muted">Summaries</div></div>
+                  <div class="stat-item"><strong>99%</strong><div class="muted">Avg Score</div></div>
+                </div>
+              </div>
+
+              <div class="hero-right">
+                <div class="hero-art">
+                  <div class="accent-rect"></div>
+                  <svg class="hero-image" viewBox="0 0 800 520" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                      <linearGradient id="hgrad" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stop-color="#ffd49a"/>
+                        <stop offset="100%" stop-color="#ff9ac7"/>
+                      </linearGradient>
+                      <linearGradient id="hgrad2" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stop-color="#8ad4ff"/>
+                        <stop offset="100%" stop-color="#7c3aed"/>
+                      </linearGradient>
+                    </defs>
+                    <rect x="20" y="20" rx="20" ry="20" width="760" height="480" fill="url(#hgrad2)" opacity="0.12" />
+                    <g transform="translate(110,40)">
+                      <rect x="40" y="120" width="420" height="260" rx="14" fill="white" />
+                      <rect x="56" y="136" width="392" height="28" rx="6" fill="url(#hgrad)" />
+                      <circle cx="330" cy="80" r="44" fill="#ffb175" />
+                      <path d="M300 92 l-12 30 l24 0 z" fill="#fff" opacity="0.95"/>
+                    </g>
+                    <circle cx="620" cy="420" r="70" fill="url(#hgrad)" opacity="0.18" />
+                  </svg>
+                </div>
+                <!-- DotLottie Player script (add once before </body>) -->
+<script src="https://unpkg.com/@lottiefiles/dotlottie-wc@0.6.2/dist/dotlottie-wc.js" type="module"></script>
+
+<div class="hero-right">
+  <div class="hero-art">
+    <dotlottie-wc 
+      src="https://lottie.host/8ce1ea11-bd26-47ea-bc7c-b53e48d12752/lQSnU6FRqo.lottie"  
+      style="width: 100%; height: 100%;"  
+      speed="1"  
+      autoplay  
+      loop>
+    </dotlottie-wc>
+  </div>
+</div>
+
+              </div>
+              
+            </div>
+          </div>
+        </section>
+
+      </div>
+
+      <footer class="footer">
+        <div class="footer-inner">
+          <div class="footer-left">
+            <div class="footer-made">WEBSITE MADE BY JAY</div>
+            <div class="footer-links-inline">
+              <!-- Font Awesome for icons -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+            <div class="social-icons">
+  <a href=https://github.com/mrityunjay-Gautam target="_blank" class="icon github">
+    <i class="fab fa-github"></i>
+  </a>
+  <a href=https://www.linkedin.com/in/mrityunjay-gautam-693123253?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app target="_blank" class="icon linkedin">
+    <i class="fab fa-linkedin"></i>
+  </a>
+</div>
+
+            </div>
+          </div>
+          <div class="footer-right">
+            <div class="footer-credit">Made with  &nbsp;•&nbsp; <small class="muted">v1.0</small></div>
+          </div>
+        </div>
+      </footer>
+    </main>
+  </div>
+
+  <script src="script.js" defer></script>
+  <script src="js/ui.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,342 @@
+/* style.css — mobile-friendly improvements + original polish
+   Preserves all IDs/classes used by your JS.
+   Replace your current style.css with this file.
+*/
+
+/* ===== Variables ===== */
+:root{
+  --bg: #f6f7fb;
+  --card-bg: #ffffff;
+  --muted: #6b7280;
+  --text: #0f172a;
+  --accent: #7c3aed;
+  --accent2: #ff6ec7;
+  --accent3: #ff9a76;
+  --accent-gradient: linear-gradient(135deg,var(--accent),var(--accent2));
+  --radius: 12px;
+  --shadow: 0 18px 48px rgba(15,23,42,0.08);
+  --sidebar-width: 220px;
+  --sidebar-collapsed: 72px;
+  --transition: 0.32s cubic-bezier(.2,.9,.3,1);
+  --font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  --max-content-width: 1100px;
+}
+
+/* Dark theme override */
+:root.dark, html.dark {
+  --bg: #071029;
+  --card-bg: #071b2a;
+  --muted: #9aa6b2;
+  --text: #e6f2ff;
+  --accent: #9b5cff;
+  --accent2: #ff88b3;
+}
+
+/* ===== Base ===== */
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;font-family:var(--font-family);background:var(--bg);color:var(--text);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font-family:inherit}
+
+/* Prevent accidental horizontal scroll on small quirks */
+html,body { -webkit-overflow-scrolling: touch; }
+
+/* ===== App Grid / Sidebar ===== */
+.app-grid{display:flex;min-height:100vh;align-items:stretch;position:relative}
+.sidebar{
+  width:var(--sidebar-width);
+  padding:18px;
+  background:linear-gradient(180deg, rgba(255,255,255,0.98), rgba(250,250,255,0.98));
+  border-right:1px solid rgba(15,23,42,0.04);
+  transition:width var(--transition),padding var(--transition),background var(--transition);
+  display:flex;flex-direction:column;gap:14px;z-index:6;
+  min-height:100vh;
+  flex-shrink:0;
+  overflow:visible;
+}
+/* collapsed width for compact mode */
+.sidebar.collapsed{width:var(--sidebar-collapsed);padding:12px}
+.brand{display:flex;align-items:center;gap:12px}
+.logo-img{width:56px;height:56px;border-radius:14px;display:block;flex:0 0 56px}
+.brand-inner{display:flex;flex-direction:column}
+.brand-title{margin:0;font-size:16px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand-sub{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* nav */
+.site-nav ul{list-style:none;padding:10px 0;margin:0;display:flex;flex-direction:column;gap:8px}
+.nav-btn{display:flex;align-items:center;gap:10px;padding:10px;border-radius:10px;background:transparent;color:var(--text);cursor:pointer;font-weight:700;white-space:nowrap}
+.nav-btn .nav-label{display:inline-block;transition:opacity .12s}
+.nav-btn:hover{transform:translateX(6px);color:var(--accent)}
+/* when collapsed only show icons/compact view */
+.sidebar.collapsed .nav-label{display:none}
+
+/* ===== Sidebar controls (avoid overlap) ===== */
+.sidebar-controls{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  margin-top:auto;
+  padding-top:6px;
+  border-top:1px dashed rgba(15,23,42,0.02);
+  flex-wrap:wrap; /* prevents overlap on narrow view */
+}
+.sidebar-controls .controls-right{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.sidebar-toggle, .theme-toggle, .sidebar-controls .small {
+  border:0;
+  background:transparent;
+  font-size:18px;
+  padding:8px 10px;
+  border-radius:8px;
+  cursor:pointer;
+  transition:transform .14s ease, background .12s ease;
+}
+.sidebar-toggle:hover, .theme-toggle:hover, .sidebar-controls .small:hover{transform:translateY(-3px); background:rgba(15,23,42,0.03)}
+.sidebar-controls .small{font-size:15px;padding:6px 8px}
+
+/* small ghost style used for query/settings buttons */
+.ghost, .small.ghost, .btn.ghost { background: transparent; border: 1px solid rgba(15,23,42,0.06); padding:8px 10px; border-radius:8px; cursor:pointer; }
+
+/* sidebar panels */
+.sidebar-extra{display:flex;flex-direction:column;gap:10px}
+.sidebar-panel{background:var(--card-bg);padding:12px;border-radius:10px;border:1px solid rgba(15,23,42,0.04)}
+.sidebar-panel.hidden{display:none}
+
+/* footer inside sidebar */
+.sidebar-footer{margin-top:4px;color:var(--muted);font-size:13px;text-align:center}
+
+/* ===== Main + topbar ===== */
+.main{flex:1;display:flex;flex-direction:column;min-height:100vh}
+.topbar{display:flex;align-items:center;justify-content:space-between;padding:18px 24px;border-bottom:1px solid rgba(15,23,42,0.03)}
+.content{padding:28px;margin:auto;max-width:var(--max-content-width);width:100%;min-height:calc(100vh - 160px)}
+
+/* ===== Hero / Cards ===== */
+.hero{margin-bottom:22px}
+.hero-card{display:grid;grid-template-columns:1fr 420px;gap:28px;align-items:center}
+.hero-left{padding:6px 4px; animation:slideInLeft .6s cubic-bezier(.2,.9,.3,1) both}
+.hero-title{font-size:30px;margin:0 0 8px 0;line-height:1.02}
+.hero-desc{color:var(--muted);margin:0 0 16px 0;max-width:520px}
+.hero-ctas{display:flex;gap:12px;margin-bottom:12px;flex-wrap:wrap} /* allow CTAs to wrap on small screens */
+.btn{display:inline-block;padding:10px 14px;border-radius:10px;font-weight:800;cursor:pointer;border:0}
+.btn.primary{background:var(--accent);color:white;box-shadow:0 10px 28px rgba(124,58,237,0.12)}
+.btn.ghost{background:transparent;border:1px solid rgba(15,23,42,0.06);color:var(--text)}
+.btn.small{padding:6px 10px;font-size:13px;border-radius:8px}
+
+/* feature cards */
+.feature-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:18px}
+.feature-card{background:var(--card-bg);padding:14px;border-radius:12px;box-shadow:var(--shadow);border:1px solid rgba(15,23,42,0.04);display:block;transition:transform .28s,box-shadow .28s}
+.feature-card:hover{transform:translateY(-8px);box-shadow:0 28px 60px rgba(15,23,42,0.12)}
+/* ensure inner content doesn't overflow on tiny screens */
+.feature-card h4{margin:0 0 6px 0;font-size:16px}
+.feature-card p{margin:0;color:var(--muted);font-size:13px}
+
+/* stats band */
+.stats-band{display:flex;gap:12px;margin-top:18px;background:linear-gradient(90deg, rgba(0,0,0,0.03), rgba(255,255,255,0.02));padding:14px;border-radius:12px;flex-wrap:wrap}
+.stat-item{flex:1;text-align:center;min-width:90px}
+.stat-item strong{display:block;font-size:18px}
+
+/* hero right image area (single card or stacked cards) */
+/* ensure hero-right container is ready to stack internal hero-art blocks */
+.hero-right{display:flex;flex-direction:column;gap:18px;align-items:stretch}
+
+/* hero art — visual cards that hold animations / images */
+.hero-art{
+  position:relative;
+  width:100%;
+  height:320px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  border-radius:14px;
+  overflow:hidden;
+  background:linear-gradient(135deg,var(--accent3),var(--accent2));
+  box-shadow:0 38px 88px rgba(15,23,42,0.10);
+  transform-origin:center;
+  /* keep text color in case fallback text used */
+  color:white;
+}
+/* if you use an inline svg image inside hero-art */
+.hero-image{width:100%;height:100%;max-width:420px;border-radius:14px;transform-origin:center;animation:floatUp 6s ease-in-out infinite}
+.accent-rect{position:absolute;right:14px;bottom:8px;width:140px;height:180px;border-radius:14px;background:linear-gradient(135deg,var(--accent3),var(--accent2));transform:rotate(-12deg);box-shadow:0 28px 60px rgba(255,105,150,0.08);opacity:0.95;}
+
+/* ===== Generic cards & forms ===== */
+.page{animation:fadeIn .28s ease both}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes slideInLeft{from{opacity:0;transform:translateX(-18px)}to{opacity:1;transform:none}}
+@keyframes floatUp{0%{transform:translateY(0)}50%{transform:translateY(-8px)}100%{transform:translateY(0)}}
+
+.card{background:var(--card-bg);border-radius:12px;box-shadow:var(--shadow);padding:16px;border:1px solid rgba(15,23,42,0.04)}
+.form-row{display:flex;gap:12px;align-items:center;margin-bottom:12px;flex-wrap:wrap}
+.form-row label{min-width:140px;color:var(--muted);font-weight:700}
+.form-row input[type="text"], .form-row input[type="file"], .form-row select, #qna-input {
+  flex:1;padding:10px 12px;border-radius:10px;border:1px solid rgba(15,23,42,0.06);background:var(--card-bg);
+}
+
+/* PVQ/grid */
+.cards-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+
+/* chat window */
+.chat-window{min-height:160px;max-height:420px;overflow:auto;padding:12px;border-radius:10px;background:linear-gradient(180deg, rgba(255,255,255,0.6), rgba(255,255,255,0.3));border:1px solid rgba(15,23,42,0.04)}
+.chat-window .user{ text-align:right }
+.chat-window .bot{ text-align:left }
+
+/* upload summary */
+.upload-summary{margin-top:12px;padding:12px;border-radius:10px;background:linear-gradient(180deg, rgba(255,255,255,0.98), rgba(250,250,255,0.98));border:1px solid rgba(15,23,42,0.04)}
+
+/* footer */
+.footer{padding:18px 28px;background:linear-gradient(90deg, rgba(251,113,133,0.06), rgba(79,70,229,0.03));border-top:1px solid rgba(15,23,42,0.03);color:var(--muted);text-align:center}
+.footer-inner{display:flex;align-items:center;justify-content:space-between;max-width:var(--max-content-width);margin:0 auto}
+.footer-left{display:flex;align-items:center;gap:12px;}
+.footer-made{font-weight:800;color:rgb(0, 0, 0)}
+.footer-links-inline{display:flex;gap:8px;align-items:center}
+.footer-link{display:inline-flex;align-items:center;gap:8px;padding:6px;border-radius:8px;color:var(--muted)}
+.footer-link:hover{background:rgba(15,23,42,0.03)}
+.footer-right{color:var(--muted);font-size:13px}
+
+/* small helpers */
+.hidden{display:none}
+.muted{color:var(--muted)}
+.small{font-size:13px}
+
+/* ===== dotLottie / Lottie scaling helper =====
+   Ensures <dotlottie-wc> or <lottie-player> fit nicely inside .hero-art
+*/
+.hero-art dotlottie-wc,
+.hero-art lottie-player,
+.hero-art img,
+.hero-art svg {
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* ===== responsive ===== */
+/* ===== responsive ===== */
+/* ===== Mobile / Tablet responsive: replace existing @media (max-width: 920px) block with this ===== */
+@media (max-width: 920px) {
+  .app-grid { flex-direction: column; }
+
+  /* Make sure we use your declared sidebar width variable; fallback to 240px */
+  /* Sidebar behaves as a hidden off-canvas drawer on mobile */
+  .sidebar {
+    position: fixed;
+    top: 0;
+    left: -100%; /* hidden by default */
+    width: var(--sidebar-width, 240px);
+    height: 100vh;
+    background: linear-gradient(180deg, rgba(255,255,255,0.98), rgba(250,250,255,0.98));
+    box-shadow: 4px 0 18px rgba(0,0,0,0.08);
+    transition: left 0.28s cubic-bezier(.2,.9,.3,1), transform 0.28s ease;
+    z-index: 1400; /* ensure sidebar is above page/header when open */
+    flex-direction: column;
+    padding: 18px;
+    will-change: left;
+  }
+
+  /* When open, bring the sidebar fully into view */
+  .sidebar.open {
+    left: 0;
+  }
+
+  /* Ensure the main area can be shifted; add smooth transition */
+  .sidebar + .main {
+    transition: transform 0.28s cubic-bezier(.2,.9,.3,1);
+    transform: none;
+    position: relative; /* keep stacking consistent */
+    z-index: 100; /* below overlay and sidebar */
+  }
+
+  /* When sidebar is open, push the main content right by the sidebar width */
+  .sidebar.open + .main {
+    transform: translateX(var(--sidebar-width, 240px));
+  }
+
+  /* Visual overlay shown to the right of the open sidebar (visual only) */
+  .sidebar.open + .main::before {
+    content: "";
+    position: fixed;
+    left: calc(var(--sidebar-width, 240px));
+    top: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(8,10,20,0.12);
+    z-index: 1300; /* below sidebar (1400) but above main content (100) */
+    pointer-events: none; /* visual-only; change to auto if adding JS to close on click */
+    transition: opacity 0.28s ease;
+    opacity: 1;
+  }
+
+  /* Ensure topbar is part of the shifted main, so it moves away from the sidebar */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 1100; /* lower than sidebar's z-index so sidebar sits above when open */
+  }
+
+  /* Hamburger button (place in .topbar) should remain clickable and visible */
+  .hamburger {
+    font-size: 24px;
+    background: transparent;
+    border: 0;
+    cursor: pointer;
+    color: var(--text);
+    padding: 6px 10px;
+    border-radius: 8px;
+    transition: background 0.2s;
+    z-index: 1410; /* keep above overlay and sidebar */
+    position: relative;
+  }
+  .hamburger:hover { background: rgba(15,23,42,0.06); }
+
+  /* Keep hero & layout responsive */
+  .hero-card, .hero-big-card { grid-template-columns: 1fr !important; gap: 18px !important; }
+  .feature-cards { grid-template-columns: repeat(2,1fr); }
+  .hero-art { height: 220px; }
+  .hero-right { gap: 14px; }
+  .hero-ctas { justify-content: center; }
+  .footer-inner { flex-direction: column; gap: 10px; align-items: center; }
+
+  /* Prevent horizontal scroll while drawer active */
+  body { overflow-x: hidden; }
+}
+
+/* Narrow mobile adjustments (keep your smaller breakpoint behavior)
+   Slightly improved but non-invasive — you may keep your existing small-screen block instead if preferred */
+@media (max-width: 600px) {
+  .hero-big-card,
+  .hero-card {
+    grid-template-columns: 1fr !important;
+    padding: 18px;
+  }
+  .hero-left, .hero-right { width: 100%; }
+  .hero-title { font-size: 20px; line-height: 1.05; text-align: center; }
+  .hero-desc { font-size: 14px; text-align: center; margin: 0 auto 12px; }
+  .feature-cards { grid-template-columns: 1fr; gap: 12px; }
+  .feature-card { padding: 12px }
+  .hero-art { height: 200px; min-height: 160px; border-radius: 12px; }
+  .stats-band { flex-direction: row; flex-wrap: wrap; gap: 8px; padding: 10px; }
+  .stat-item { min-width: 80px; }
+  .content { padding: 16px; }
+  .nav-btn { padding: 8px; font-size: 14px; }
+}
+/* Prevent sidebar from overlapping content when closed */
+.sidebar {
+  z-index: 1000; /* stays above background but below topbar */
+}
+
+/* Ensure topbar is always above sidebar */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 1100; /* higher than sidebar */
+  background: var(--card-bg);
+}
+
+/* Make sure main content is always above sidebar background */
+.main, .content {
+  position: relative;
+  z-index: 1;
+}

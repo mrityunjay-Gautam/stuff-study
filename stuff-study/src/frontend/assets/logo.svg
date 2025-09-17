@@ -1,0 +1,11 @@
+<!-- frontend/assets/logo.svg -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+  <defs>
+    <linearGradient id="g" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0" stop-color="#7c3aed"/>
+      <stop offset="1" stop-color="#fb7185"/>
+    </linearGradient>
+  </defs>
+  <rect rx="18" width="120" height="120" fill="url(#g)"/>
+  <text x="50%" y="54%" font-family="Inter, Arial, sans-serif" font-weight="800" font-size="56" text-anchor="middle" fill="#fff" dy=".18em">SS</text>
+</svg>
